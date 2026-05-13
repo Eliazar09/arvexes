@@ -13,7 +13,14 @@ export function WavePath({ className, ...props }: WWavePathProps) {
   let reqId: number | null = null;
 
   useEffect(() => {
-    setPath(progress);
+    const width = window.innerWidth * 0.7;
+    if (path.current) {
+      path.current.setAttributeNS(
+        null,
+        'd',
+        `M0 100 Q${width * 0.2} 100, ${width} 100`,
+      );
+    }
   }, []);
 
   const setPath = (progress: number) => {
